@@ -1,0 +1,30 @@
+services:
+  laboratorio:
+    build: .
+    ports:
+      - "127.0.0.1:8501:8501"
+    environment:
+      # Adição do serviço ollama
+      OLLAMA_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      # Caso deseje outro, minha bença, escolha em https://ollama.com/search?c=local&s=8
+    depends_on:
+      ollama:
+        condition: service_healthy
+    volumes:
+      - ./data:/app/data:ro
+    restart: unless-stopped
+
+  ollama:
+    image: ollama/ollama:latest
+    volumes:
+      - ollama_models:/root/.ollama
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+    restart: unless-stopped
+
+volumes:
+  ollama_models:

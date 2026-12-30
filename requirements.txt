@@ -1,0 +1,5 @@
+streamlit>=1.39,<2
+requests>=2.31,<3
+duckdb==1.5.0
+sqlglot>=25,<30
+pytest>=8,<10
